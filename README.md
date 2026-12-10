@@ -8,7 +8,7 @@ Panel web de canales IPTV por categorías, 100% del lado del cliente (**sin back
 Reproduce HLS (`.m3u8`), MPEG-TS (`.ts`) y MP4/MKV, permite pegar tus propios embeds,
 usar proxy de salida y se puede **instalar como app (PWA)**.
 
-![PelisTino · Panel IPTV](/panel.png)
+![PelisTino · Panel IPTV](/portada.svg)
 
 ## Características
 
