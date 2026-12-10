@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Películas · VOD</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0f14">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PelisTino">
+<script src="pwa.js" defer></script>
+</head>
+<body>
+<script>
+window.CAT        = 'peliculas';
+window.PAGE_TITLE = 'Películas';
+window.NEED_PIN   = false;
+window.SEED_VER   = 1;
+
+window.SEED = [
+  /* ===== lucidhosting (estrenos) ===== */
+  ['Misdirection (2026)','http://lucidhosting.net:82/movie/baybeebrat17@gmail.com/vD2F6T@GYFQ/429693.mkv?Billybob.dice.hola!'],
+  ['Marty Supreme (2025)','http://lucidhosting.net:82/movie/baybeebrat17@gmail.com/vD2F6T@GYFQ/429698.mkv?Billybob.dice.hola!'],
+  ['Blade (1998)','http://lucidhosting.net:82/movie/baybeebrat17@gmail.com/vD2F6T@GYFQ/387072.mp4?Billybob.dice.hola!'],
+  ['¿Está encendido esto? (2025)','http://lucidhosting.net:82/movie/baybeebrat17@gmail.com/vD2F6T@GYFQ/429696.mp4?Billybob.dice.hola!'],
+  ['El Cazador (2026)','http://lucidhosting.net:82/movie/baybeebrat17@gmail.com/vD2F6T@GYFQ/429694.mkv?Billybob.dice.hola!'],
+  ['Katt Williams: Informe (2026)','http://lucidhosting.net:82/movie/baybeebrat17@gmail.com/vD2F6T@GYFQ/429691.mkv?Billybob.dice.hola!'],
+  ['Rosemead (2025)','http://lucidhosting.net:82/movie/baybeebrat17@gmail.com/vD2F6T@GYFQ/429692.mkv?Billybob.dice.hola!'],
+  ['Blade II (2002)','http://lucidhosting.net:82/movie/baybeebrat17@gmail.com/vD2F6T@GYFQ/429700.mp4?Billybob.dice.hola!'],
+  ['Primate (2026)','http://lucidhosting.net:82/movie/baybeebrat17@gmail.com/vD2F6T@GYFQ/429697.mkv?Billybob.dice.hola!'],
+  ['Patrulla nocturna (2026)','http://lucidhosting.net:82/movie/baybeebrat17@gmail.com/vD2F6T@GYFQ/429695.mkv?Billybob.dice.hola!'],
+
+  /* ===== 31.43.191.125 (VOD movie) ===== */
+  ['Película 137548','http://31.43.191.125:8080/movie/vip4341769853739/7d425e89ed9e/137548.mkv'],
+  ['Película 138248','http://31.43.191.125:8080/movie/vip4341769853739/7d425e89ed9e/138248.mkv'],
+  ['Película 132763','http://31.43.191.125:8080/movie/vip4341769853739/7d425e89ed9e/132763.mkv'],
+  ['Película 132762','http://31.43.191.125:8080/movie/vip4341769853739/7d425e89ed9e/132762.mkv'],
+  ['Película 132948','http://31.43.191.125:8080/movie/vip4341769853739/7d425e89ed9e/132948.mkv'],
+  ['Película 134425','http://31.43.191.125:8080/movie/vip4341769853739/7d425e89ed9e/134425.mkv'],
+  ['Película 142034','http://31.43.191.125:8080/movie/vip4341769853739/7d425e89ed9e/142034.mkv'],
+
+  /* ===== Otras fuentes ===== */
+  ['Vekart MP4','https://vekart.ucoz.net/v/1865620027.mp4'],
+  ['AnonDrop ezgif-7647','https://anondrop.net/ywgdsb2vfzy3463mcixa/ezgif-7647470fcbadee59.mp4?download=true'],
+  ['AnonDrop ezgif-7d0f','https://anondrop.net/nqzv2bdt43x3s6fxjb2q/ezgif-7d0fa9a65fb13c20.mp4?download=true'],
+  ['AnonDrop JB SPECIAL','https://anondrop.net/1563922635245494346/JB%20SPECIAL.mp4?download=true'],
+  ['AnonDrop LittleX','https://anondrop.net/1562703302523752491/LittleX.mp4?download=true'],
+  ['AnonDrop ezgif-4a00','https://anondrop.net/1568269452624134276/ezgif-4a009e7bcfa117ff.mp4?download=true'],
+  ['AnonDrop jjqs3','https://anondrop.net/camclp7bnunwb7fd2aya/jjqs3-k8juw.mp4?download=true'],
+  ['AnonDrop ezgif-8899','https://anondrop.net/1542040940775215155/ezgif-8899f8ba7f78b035.mp4?download=true'],
+  ['AnonDrop Family','https://anondrop.net/1565546988789829766/Family.mp4?download=true'],
+  ['AnonDrop ezgif-6df8','https://anondrop.net/1564989552039432203/ezgif-6df85cde5888ac30.mp4?download=true'],
+  ['AnonDrop Best Videos','https://anondrop.net/1558838385282514954/Best%20Videos.mp4?download=true'],
+  ['Aconvert Demo 1','https://s3.aconvert.com/convert/p3r68-cdx67/cwxts-66k6f.mp4'],
+  ['Aconvert Demo 2','https://s3.aconvert.com/convert/p3r68-cdx67/k0phf-fhd7s.mp4'],
+  ['Aconvert Demo 3','https://s3.aconvert.com/convert/p3r68-cdx67/c9mlu-id6kd.mp4'],
+  ['Aconvert Demo 4','https://s3.aconvert.com/convert/p3r68-cdx67/5ax08-ijh0n.mp4'],
+  ['Ezgif tmp 1','https://s5.ezgif.com/tmp/ezgif-52c2da711b4590a6.mp4'],
+  ['Ezgif tmp 2','https://s5.ezgif.com/tmp/ezgif-5e22bef0bda56cda.mp4'],
+  ['Ezgif tmp 3','https://s5.ezgif.com/tmp/ezgif-59c989137c16284d.mp4'],
+  ['Ezgif tmp 4','https://s5.ezgif.com/tmp/ezgif-54f6bdfd7d45ad8f.mp4'],
+  ['Ezgif tmp 5','https://s5.ezgif.com/tmp/ezgif-526706b4786c3988.mp4'],
+  ['Ezgif tmp 6','https://s5.ezgif.com/tmp/ezgif-3996c83c78180bac.mp4'],
+  ['Ezgif tmp 7','https://s5.ezgif.com/tmp/ezgif-3f58040c44f95b75.mp4']
+];
+</script>
+<script src="panel-core.js"></script>
+</body>
+</html>
