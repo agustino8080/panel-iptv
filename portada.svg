@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f2028"/>
+      <stop offset="0.55" stop-color="#0a0f14"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151f28"/>
+      <stop offset="1" stop-color="#0f161d"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+
+  <text x="600" y="74" text-anchor="middle" font-size="46" font-weight="700" fill="#e6eef5">Pelis<tspan fill="#00f2ff">Tino</tspan></text>
+  <text x="600" y="104" text-anchor="middle" font-size="17" fill="#8aa0b2">Panel de canales por categorías · HLS / TS / MP4 · PWA instalable</text>
+
+  <!-- Tarjetas de categoría -->
+  <g>
+    <rect x="35" y="135" width="210" height="135" rx="16" fill="url(#card)" stroke="#22303c"/>
+    <rect x="57" y="157" width="40" height="40" rx="10" fill="#0a0f14" stroke="#22303c"/>
+    <path d="M72 168 L86 177 L72 186 Z" fill="#00f2ff"/>
+    <text x="57" y="234" font-size="18" font-weight="600" fill="#e6eef5">General</text>
+    <text x="57" y="256" font-size="12" fill="#8aa0b2">TV en vivo</text>
+  </g>
+  <g>
+    <rect x="265" y="135" width="210" height="135" rx="16" fill="url(#card)" stroke="#22303c"/>
+    <rect x="287" y="157" width="40" height="40" rx="10" fill="#0a0f14" stroke="#22303c"/>
+    <path d="M302 168 L316 177 L302 186 Z" fill="#00f2ff"/>
+    <text x="287" y="234" font-size="18" font-weight="600" fill="#e6eef5">Películas</text>
+    <text x="287" y="256" font-size="12" fill="#8aa0b2">VOD</text>
+  </g>
+  <g>
+    <rect x="495" y="135" width="210" height="135" rx="16" fill="url(#card)" stroke="#22303c"/>
+    <rect x="517" y="157" width="40" height="40" rx="10" fill="#0a0f14" stroke="#22303c"/>
+    <path d="M532 168 L546 177 L532 186 Z" fill="#00f2ff"/>
+    <text x="517" y="234" font-size="18" font-weight="600" fill="#e6eef5">Series</text>
+    <text x="517" y="256" font-size="12" fill="#8aa0b2">VOD</text>
+  </g>
+  <g>
+    <rect x="725" y="135" width="210" height="135" rx="16" fill="url(#card)" stroke="#22303c"/>
+    <rect x="747" y="157" width="40" height="40" rx="10" fill="#0a0f14" stroke="#22303c"/>
+    <path d="M762 168 L776 177 L762 186 Z" fill="#00f2ff"/>
+    <text x="747" y="234" font-size="18" font-weight="600" fill="#e6eef5">Niños</text>
+    <text x="747" y="256" font-size="12" fill="#8aa0b2">Infantil</text>
+  </g>
+  <g>
+    <rect x="955" y="135" width="210" height="135" rx="16" fill="url(#card)" stroke="#22303c"/>
+    <rect x="977" y="157" width="40" height="40" rx="10" fill="#0a0f14" stroke="#22303c"/>
+    <path d="M992 168 L1006 177 L992 186 Z" fill="#ff5d6c"/>
+    <text x="977" y="234" font-size="18" font-weight="600" fill="#e6eef5">Adultos</text>
+    <text x="977" y="256" font-size="12" fill="#ff5d6c">Con clave</text>
+  </g>
+
+  <!-- Tarjeta de reproductor -->
+  <rect x="150" y="300" width="900" height="330" rx="18" fill="url(#card)" stroke="#22303c"/>
+  <text x="180" y="336" font-size="19" font-weight="700" fill="#e6eef5">Hallmark Channel</text>
+  <g font-size="12" font-weight="700">
+    <rect x="770" y="315" width="76" height="28" rx="14" fill="none" stroke="#22303c"/>
+    <text x="808" y="334" text-anchor="middle" fill="#e6eef5">Recargar</text>
+    <rect x="854" y="315" width="70" height="28" rx="14" fill="none" stroke="#00f2ff"/>
+    <text x="889" y="334" text-anchor="middle" fill="#00f2ff">Copiar</text>
+    <rect x="932" y="315" width="66" height="28" rx="14" fill="none" stroke="#ff5d6c"/>
+    <text x="965" y="334" text-anchor="middle" fill="#ff5d6c">Quitar</text>
+  </g>
+
+  <rect x="176" y="356" width="848" height="230" rx="10" fill="#000"/>
+  <rect x="176" y="356" width="848" height="26" fill="#000" opacity="0.7"/>
+  <text x="186" y="374" font-size="12" font-family="ui-monospace,Menlo,Consolas,monospace" fill="#00f2ff">http://lucidhosting.net:82/live/…/2117.m3u8</text>
+  <circle cx="600" cy="483" r="34" fill="none" stroke="#e6eef5" stroke-width="3"/>
+  <path d="M590 467 L618 483 L590 499 Z" fill="#e6eef5"/>
+  <text x="186" y="608" font-size="13" fill="#39d98a">HLS · reproduciendo</text>
+</svg>
