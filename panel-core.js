@@ -17,6 +17,9 @@
   var HLS_CDN    = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
   var MPEGTS_CDN = 'https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.js';
   var VERCEL     = 'https://proxy-sage-nine-88.vercel.app/api/proxy?url=';
+  var JTAMAYO    = 'https://proxyjtamayo.vercel.app/api/proxy?url=';
+  var PROXY09    = 'https://proxy09-azure.vercel.app/api/proxy?url=';
+  var TV661918   = 'https://tv.661918.xyz/proxy?url=';
 
   /* ---------- CSS ---------- */
   var css = document.createElement('style');
@@ -101,7 +104,10 @@
     '<label for="proxy">Proxy de salida</label>',
     '<select id="proxy">',
     '<option value="none">Directo (sin proxy)</option>',
-    '<option value="vercel">Vercel Edge</option>',
+    '<option value="jtamayo">Proxy jtamayo (Vercel)</option>',
+    '<option value="proxy09">Proxy azure09 (Vercel)</option>',
+    '<option value="tv661918">Proxy tv.661918.xyz</option>',
+    '<option value="vercel">Vercel Edge (antiguo)</option>',
     '<option value="corsproxy">corsproxy.io</option>',
     '<option value="custom">Personalizado</option>',
     '</select>',
@@ -160,9 +166,12 @@
   }
 
   /* ---------- Proxy ---------- */
-  var proxyMode = localStorage.getItem(XKEY)||'none';
+  var proxyMode = localStorage.getItem(XKEY)||(location.protocol==='https:'?'jtamayo':'none');
   var proxyTpl  = localStorage.getItem(COKEY)||'';
   function proxied(url){
+    if(proxyMode==='jtamayo') return JTAMAYO+encodeURIComponent(url);
+    if(proxyMode==='proxy09') return PROXY09+encodeURIComponent(url);
+    if(proxyMode==='tv661918') return TV661918+encodeURIComponent(url);
     if(proxyMode==='vercel') return VERCEL+encodeURIComponent(url);
     if(proxyMode==='corsproxy') return 'https://corsproxy.io/?url='+encodeURIComponent(url);
     if(proxyMode==='custom'){ if(!proxyTpl) return url; return proxyTpl.indexOf('{url}')>-1?proxyTpl.replace('{url}',encodeURIComponent(url)):proxyTpl+encodeURIComponent(url); }
