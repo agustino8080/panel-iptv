@@ -2,7 +2,7 @@
    Cachea el "shell" (páginas + panel-core.js + iconos) para que la app
    abra al instante y funcione sin conexión. NO toca los streams ni los CDN:
    cualquier petición a otro origen se deja pasar tal cual. */
-const CACHE = 'pelistino-v3';
+const CACHE = 'pelistino-v4';
 const SHELL = [
   './',
   './index.html',

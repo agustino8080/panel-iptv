@@ -11,6 +11,22 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PelisTino">
+<script>/* Auto-actualización a prueba de caché: el HTML llega siempre por red, así que
+esta comprobación se ejecuta al día aunque el Service Worker esté viejo.
+Si el sw.js publicado cambió, borra cachés + worker y recarga con lo nuevo. */
+(function(){try{
+  fetch('sw.js?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
+    if(!t)return;
+    var h=t.length+':'+t.slice(0,120),k='tino_swsig',prev=localStorage.getItem(k);
+    if(prev===h)return;
+    localStorage.setItem(k,h);
+    var existed=(navigator.serviceWorker&&navigator.serviceWorker.controller)?1:0;
+    var c=(window.caches&&caches.keys)?caches.keys().then(function(ks){if(ks.length)existed=1;return Promise.all(ks.map(function(n){return caches.delete(n);}));}):Promise.resolve();
+    var s=(navigator.serviceWorker)?navigator.serviceWorker.getRegistrations().then(function(rs){if(rs.length)existed=1;return Promise.all(rs.map(function(r){return r.unregister();}));}):Promise.resolve();
+    Promise.all([c,s]).then(function(){if(existed)location.reload();});
+  }).catch(function(){});
+}catch(e){}})();
+</script>
 <script src="pwa.js" defer></script>
 </head>
 <body>
