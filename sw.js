@@ -2,7 +2,7 @@
    Cachea el "shell" (páginas + panel-core.js + iconos) para que la app
    abra al instante y funcione sin conexión. NO toca los streams ni los CDN:
    cualquier petición a otro origen se deja pasar tal cual. */
-const CACHE = 'pelistino-v2';
+const CACHE = 'pelistino-v3';
 const SHELL = [
   './',
   './index.html',
@@ -65,14 +65,15 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  // Recursos estáticos: caché primero, red como respaldo.
+  // Recursos estáticos: red primero (para recibir los cambios al instante),
+  // y caché como respaldo si no hay conexión.
   e.respondWith(
-    caches.match(req).then(function (m) {
-      return m || fetch(req).then(function (res) {
-        const copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        return res;
-      });
+    fetch(req).then(function (res) {
+      const copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      return res;
+    }).catch(function () {
+      return caches.match(req);
     })
   );
 });
