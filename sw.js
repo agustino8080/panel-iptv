@@ -1,8 +1,13 @@
 /* sw.js — Service Worker de PelisTino (PWA)
-   Cachea el "shell" (páginas + panel-core.js + iconos) para que la app
-   abra al instante y funcione sin conexión. NO toca los streams ni los CDN:
-   cualquier petición a otro origen se deja pasar tal cual. */
-const CACHE = 'pelistino-v4';
+   Estrategia: RED PRIMERO CON BYPASS DE LA CACHÉ HTTP (fetch cache:'reload')
+   para todo lo propio (páginas, panel-core.js, manifest...). Así, al publicar
+   cambios en GitHub se reciben SIEMPRE al instante en cualquier plataforma
+   (Android/Chrome, iOS/Safari, escritorio), sin esperar a que caduque la caché.
+   La caché local solo se usa como respaldo cuando NO hay conexión.
+
+   Los streams y los CDN de terceros (hls.js / mpegts.js) NO se tocan: pasan
+   directos. El propio sw.js tampoco se cachea. */
+const CACHE = 'pelistino-v5'; // súbela (v6, v7...) si cambias la estructura del shell
 const SHELL = [
   './',
   './index.html',
@@ -46,34 +51,30 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+
   // Solo gestionamos nuestro propio origen; streams HTTP y CDNs pasan directo.
   if (url.origin !== self.location.origin) return;
 
-  // Navegación: red primero, caché como respaldo (offline).
-  if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req)
-        .then(function (res) {
-          const copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-          return res;
-        })
-        .catch(function () {
-          return caches.match(req).then(function (m) { return m || caches.match('./index.html'); });
-        })
-    );
-    return;
-  }
+  // Nunca interceptamos el propio service worker (debe llegar siempre de la red).
+  if (url.pathname.endsWith('/sw.js')) return;
 
-  // Recursos estáticos: red primero (para recibir los cambios al instante),
-  // y caché como respaldo si no hay conexión.
+  // RED PRIMERO con bypass de la caché HTTP: `cache:'reload'` ignora la caché
+  // del navegador, así el móvil recibe la última versión en cuanto la publicas.
   e.respondWith(
-    fetch(req).then(function (res) {
-      const copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(req, copy); });
-      return res;
-    }).catch(function () {
-      return caches.match(req);
-    })
+    fetch(req, { cache: 'reload' })
+      .then(function (res) {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
+        }
+        return res;
+      })
+      .catch(function () {
+        // Sin conexión: tiramos de la copia guardada (o del index para navegación).
+        return caches.match(req).then(function (m) {
+          if (m) return m;
+          if (req.mode === 'navigate') return caches.match('./index.html');
+        });
+      })
   );
 });

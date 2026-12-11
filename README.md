@@ -8,7 +8,7 @@ Panel web de canales IPTV por categorías, 100% del lado del cliente (**sin back
 Reproduce HLS (`.m3u8`), MPEG-TS (`.ts`) y MP4/MKV, permite pegar tus propios embeds,
 usar proxy de salida y se puede **instalar como app (PWA)**.
 
-![PelisTino · Panel IPTV](/portada.svg)
+![PelisTino · Panel IPTV](capturas/panel.png)
 
 ## Características
 
@@ -45,7 +45,12 @@ Cada página de categoría solo define sus variables al inicio: `window.CAT`,
 Abre la URL en el móvil (requiere **HTTPS**) y pulsa **"Instalar app"**; en iOS Safari:
 Compartir → *Añadir a pantalla de inicio*.
 
-> Al actualizar archivos, sube la versión del caché en `sw.js` (`pelistino-v1` → `pelistino-v2`).
+> **Actualizaciones:** el Service Worker sirve los archivos propios en modo
+> *red primero* con bypass de la caché HTTP (`cache:'reload'`), así que al
+> publicar cambios en GitHub la app instalada recibe la versión nueva en la
+> siguiente apertura (o cada minuto / al volver a primer plano), sin esperar a
+> que caduque la caché. Solo si cambias la **lista del shell** sube la versión
+> del caché en `sw.js` (`pelistino-v5` → `pelistino-v6`).
 
 ## Agregar canales
 
@@ -73,6 +78,3 @@ Todo funciona en el navegador (sin servidor); los canales y preferencias se guar
 `localStorage`. Este proyecto es solo un **reproductor** de uso personal: no aloja ni
 distribuye contenido, únicamente reproduce direcciones que tú agregues. Los derechos de los
 canales pertenecen a sus propietarios.
-
-
-
